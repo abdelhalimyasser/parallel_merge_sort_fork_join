@@ -2,16 +2,16 @@ package edu.fcai.pp.parallel_merge_sort_fork_join.contracts;
 
 
 public record SortConfig(
-        int threshold,
-        int threadCount,
-        SortObserver observer
+        final int threshold,
+        final int threadCount,
+        final SortObserver observer
 ) {
     public SortConfig {
         if (threshold <= 0) {
-            throw new IllegalArgumentException("Threshold must be positive, got: " + threshold);
+            throw new IllegalArgumentException("Threshold must be positive");
         }
         if (threadCount <= 0) {
-            throw new IllegalArgumentException("Thread count must be positive, got: " + threadCount);
+            throw new IllegalArgumentException("Thread count must be positive");
         }
         if (observer == null) {
             observer = SortObserver.NO_OP;
@@ -26,7 +26,7 @@ public record SortConfig(
         );
     }
 
-    public static SortConfig withThreshold(int threshold) {
+    public static SortConfig withThreshold(final int threshold) {
         return new SortConfig(
                 threshold,
                 Runtime.getRuntime().availableProcessors(),
