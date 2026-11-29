@@ -1,4 +1,4 @@
-package edu.fcai.parallel.parallel_merge_sort_fork_join;
+package edu.fcai.pp.parallel_merge_sort_fork_join;
 
 import javafx.application.Application;
 

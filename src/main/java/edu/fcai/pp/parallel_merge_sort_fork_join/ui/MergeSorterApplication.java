@@ -1,4 +1,4 @@
-package edu.fcai.parallel.parallel_merge_sort_fork_join.ui;
+package edu.fcai.pp.parallel_merge_sort_fork_join.ui;
 
 import java.io.IOException;
 

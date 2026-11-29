@@ -17,12 +17,12 @@ classDiagram
             +onMerge(int left, int mid, int right) void    <!-- observed when two halves are merged back together -->
         }
 
-        class SortConfig {    <!-- configuration for parallel sorting -->
+        class contracts.edu.fcai.pp.parallel_merge_sort_fork_join.SortConfig {    <!-- configuration for parallel sorting -->
             <<record>>
             +int threshold                <!-- threshold for switching to sequential sort -->
             +int threadCount              <!-- number of threads to use -->
             +SortObserver observer        <!-- observer for sorting operations -->
-            +defaultConfig()$ SortConfig  <!-- returns a default configuration -->
+            +defaultConfig()$ contracts.edu.fcai.pp.parallel_merge_sort_fork_join.SortConfig  <!-- returns a default configuration -->
         }
 
         class MergeHelper {   <!-- utility class for merging arrays -->
@@ -60,9 +60,9 @@ classDiagram
 
     namespace parallel {
         class ParallelMergeSort {  <!-- implementation of parallel merge sort -->
-            -SortConfig config
+            -contracts.edu.fcai.pp.parallel_merge_sort_fork_join.SortConfig config
             -ForkJoinPool pool
-            +ParallelMergeSort(SortConfig config)      <!-- constructor with configuration -->
+            +ParallelMergeSort(contracts.edu.fcai.pp.parallel_merge_sort_fork_join.SortConfig config)      <!-- constructor with configuration -->
             +sort(int[] array) void                    <!-- sorts an int array in parallel -->
             +sort(T[] array, Comparator~T~ comparator) void  <!-- sorts a generic array in parallel -->
         }
@@ -72,7 +72,7 @@ classDiagram
             -int[] aux
             -int left
             -int right
-            -const SortConfig config
+            -const contracts.edu.fcai.pp.parallel_merge_sort_fork_join.SortConfig config
             #compute() void
         }
     }
@@ -109,10 +109,10 @@ classDiagram
     SortObserver <|.. MainController : implements
 
     %% Core & Sorting Relationships
-    SortConfig o-- SortObserver : holds
+    contracts.edu.fcai.pp.parallel_merge_sort_fork_join.SortConfig o-- SortObserver : holds
     SequentialMergeSort --> SortObserver : notifies
     SequentialMergeSort ..> MergeHelper : uses
-    ParallelMergeSort *-- SortConfig : configured by
+    ParallelMergeSort *-- contracts.edu.fcai.pp.parallel_merge_sort_fork_join.SortConfig : configured by
     ParallelMergeSort ..> MergeSortTask : invokes via ForkJoinPool
     MergeSortTask ..> MergeHelper : uses
     MergeSortTask ..> SequentialMergeSort : threshold fallback

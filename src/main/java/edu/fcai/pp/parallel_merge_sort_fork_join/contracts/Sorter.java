@@ -1,4 +1,4 @@
-package edu.fcai.parallel.parallel_merge_sort_fork_join.contracts;
+package edu.fcai.pp.parallel_merge_sort_fork_join.contracts;
 
 import java.util.Comparator;
 
