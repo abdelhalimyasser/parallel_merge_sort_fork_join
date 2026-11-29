@@ -1,4 +1,4 @@
-package edu.fcai.pp.parallel_merge_sort_fork_join.ui;
+package edu.fcai.pp.parallel_merge_sort_fork_join.utill;
 import java.util.Comparator;
 
 public final class MergeHelper {
