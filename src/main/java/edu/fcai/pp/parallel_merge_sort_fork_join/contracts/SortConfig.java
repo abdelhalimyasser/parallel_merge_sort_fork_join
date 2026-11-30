@@ -2,9 +2,9 @@ package edu.fcai.pp.parallel_merge_sort_fork_join.contracts;
 
 
 public record SortConfig(
-        final int threshold,
-        final int threadCount,
-        final SortObserver observer
+        int threshold,
+        int threadCount,
+        SortObserver observer
 ) {
     public SortConfig {
         if (threshold <= 0) {
