@@ -123,6 +123,54 @@ class SequentialMergeSortTest {
     }
 
     @Test
+    void sortsEmptyObjectArray() {
+        String[] actual = {};
+
+        sorter.sort(actual, Comparator.naturalOrder());
+
+        assertArrayEquals(new String[]{}, actual);
+    }
+
+    @Test
+    void sortsSingleObjectArray() {
+        String[] actual = {"only"};
+
+        sorter.sort(actual, Comparator.naturalOrder());
+
+        assertArrayEquals(new String[]{"only"}, actual);
+    }
+
+    @Test
+    void sortsLargeObjectArrayStablyAndMatchesArraysSort() {
+        int size = 10_000;
+        Random random = new Random(54321L);
+        Item[] actual = new Item[size];
+
+        for (int i = 0; i < size; i++) {
+            int key = random.nextInt(11);
+            actual[i] = new Item(key, "item-" + i, i);
+        }
+
+        Comparator<Item> byKey = Comparator.comparingInt(item -> item.key);
+
+        Item[] expected = actual.clone();
+        Arrays.sort(expected, byKey);
+
+        sorter.sort(actual, byKey);
+
+        assertArrayEquals(expected, actual);
+
+        for (int i = 1; i < actual.length; i++) {
+            if (actual[i - 1].key == actual[i].key) {
+                assertTrue(
+                        actual[i - 1].originalIndex < actual[i].originalIndex,
+                        "Items with equal keys should keep their original order"
+                );
+            }
+        }
+    }
+
+    @Test
     void notifiesObserverAboutSplitsAndMerges() {
         int[] splitCount = {0};
         int[] mergeCount = {0};
@@ -160,10 +208,16 @@ class SequentialMergeSortTest {
     private static class Item {
         private final int key;
         private final String name;
+        private final int originalIndex;
 
         private Item(int key, String name) {
+            this(key, name, -1);
+        }
+
+        private Item(int key, String name, int originalIndex) {
             this.key = key;
             this.name = name;
+            this.originalIndex = originalIndex;
         }
 
         @Override
