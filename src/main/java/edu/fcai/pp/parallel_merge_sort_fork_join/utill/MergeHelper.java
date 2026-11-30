@@ -34,7 +34,7 @@ public final class MergeHelper {
     }
     
     
-    public static <T> void merge(T[] arr, T[] aux, int left, int mid, int right, Comparator<T> comp) {
+    public static <T> void merge(T[] arr, T[] aux, int left, int mid, int right, Comparator<? super T> comp) {
         if (left >= right || mid < left || mid >= right) {
             return;
         }
