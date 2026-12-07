@@ -1,7 +1,198 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<?import javafx.scene.control.Button?>
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="edu.fcai.pp.parallel_merge_sort_fork_join.ui.MergeSorterController"
+            prefWidth="1120.0"
+            prefHeight="860.0"
+            styleClass="app-root">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="18.0" styleClass="topbar">
+            <VBox spacing="4.0">
+                <Label text="CS-471  /  PARALLEL PROCESSING" styleClass="eyebrow"/>
+                <Label text="Merge Sort Lab" styleClass="page-title"/>
+                <Label text="A hands-on look at sequential sorting and Java Fork/Join." styleClass="subtitle"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <VBox alignment="CENTER_RIGHT" spacing="6.0">
+                <Label text="JAVA  ·  FORK / JOIN" styleClass="top-tag"/>
+                <Label fx:id="runtimeInfoLabel" text="Detecting runtime..." styleClass="muted-text"/>
+            </VBox>
+            <padding>
+                <Insets top="22.0" right="34.0" bottom="22.0" left="34.0"/>
+            </padding>
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="content-scroll">
+            <content>
+                <VBox spacing="18.0" styleClass="content-wrap">
+                    <VBox spacing="15.0" styleClass="panel">
+                        <VBox spacing="5.0">
+                            <Label text="01  /  CONFIGURATION" styleClass="section-kicker"/>
+                            <Label text="Configure your experiment" styleClass="section-title"/>
+                            <Label text="Choose the input shape and Fork/Join settings, then compare both implementations."
+                                   styleClass="muted-text"/>
+                        </VBox>
+
+                        <GridPane hgap="14.0" vgap="12.0">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="33.33" hgrow="ALWAYS"/>
+                                <ColumnConstraints percentWidth="33.33" hgrow="ALWAYS"/>
+                                <ColumnConstraints percentWidth="33.34" hgrow="ALWAYS"/>
+                            </columnConstraints>
+
+                            <VBox spacing="7.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                <Label text="ARRAY SIZE" styleClass="field-label"/>
+                                <TextField fx:id="arraySizeField" promptText="e.g. 1000000"/>
+                            </VBox>
+
+                            <VBox spacing="7.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                <Label text="INPUT DISTRIBUTION" styleClass="field-label"/>
+                                <ComboBox fx:id="distributionChoice" maxWidth="Infinity"/>
+                            </VBox>
+
+                            <VBox spacing="7.0" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                                <Label text="WORKER THREADS" styleClass="field-label"/>
+                                <TextField fx:id="threadCountField" promptText="e.g. 8"/>
+                            </VBox>
+
+                            <VBox spacing="7.0" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                <Label text="FORK / JOIN THRESHOLD" styleClass="field-label"/>
+                                <TextField fx:id="thresholdField" promptText="e.g. 8192"/>
+                            </VBox>
+
+                            <VBox spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="1" GridPane.columnSpan="2">
+                                <Label text="HOW THE TIMING WORKS" styleClass="field-label"/>
+                                <Label text="One warm-up, then 3 measured runs per algorithm. The median is displayed."
+                                       wrapText="true" styleClass="helper-text"/>
+                            </VBox>
+                        </GridPane>
+
+                        <HBox alignment="CENTER_LEFT" spacing="14.0">
+                            <Button fx:id="runButton" text="Run comparison" onAction="#handleRun"
+                                    styleClass="primary-button"/>
+                            <Label text="Maximum input: 5,000,000 integers" styleClass="helper-text"/>
+                        </HBox>
+
+                        <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="task-status">
+                            <ProgressBar fx:id="progressBar" prefWidth="190.0" progress="0.0"/>
+                            <Label fx:id="statusLabel" text="Ready." styleClass="status-success" wrapText="true"/>
+                        </HBox>
+                    </VBox>
+
+                    <GridPane hgap="14.0">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="25.0" hgrow="ALWAYS"/>
+                            <ColumnConstraints percentWidth="25.0" hgrow="ALWAYS"/>
+                            <ColumnConstraints percentWidth="25.0" hgrow="ALWAYS"/>
+                            <ColumnConstraints percentWidth="25.0" hgrow="ALWAYS"/>
+                        </columnConstraints>
+
+                        <VBox spacing="9.0" styleClass="metric-card" GridPane.columnIndex="0">
+                            <Label text="SEQUENTIAL TIME" styleClass="metric-caption"/>
+                            <Label fx:id="sequentialTimeValueLabel" text="—" styleClass="metric-value"/>
+                            <Label text="Single-thread baseline" styleClass="helper-text"/>
+                        </VBox>
+                        <VBox spacing="9.0" styleClass="metric-card" GridPane.columnIndex="1">
+                            <Label text="PARALLEL TIME" styleClass="metric-caption"/>
+                            <Label fx:id="parallelTimeValueLabel" text="—" styleClass="metric-value"/>
+                            <Label text="Fork/Join execution" styleClass="helper-text"/>
+                        </VBox>
+                        <VBox spacing="9.0" styleClass="metric-card metric-highlight" GridPane.columnIndex="2">
+                            <Label text="SPEEDUP" styleClass="metric-caption"/>
+                            <Label fx:id="speedupValueLabel" text="—" styleClass="metric-value accent-value"/>
+                            <Label text="Sequential ÷ parallel" styleClass="helper-text"/>
+                        </VBox>
+                        <VBox spacing="9.0" styleClass="metric-card" GridPane.columnIndex="3">
+                            <Label text="PARALLEL EFFICIENCY" styleClass="metric-caption"/>
+                            <Label fx:id="efficiencyValueLabel" text="—" styleClass="metric-value"/>
+                            <Label text="Speedup ÷ worker count" styleClass="helper-text"/>
+                        </VBox>
+                    </GridPane>
+
+                    <VBox spacing="16.0" styleClass="panel">
+                        <VBox spacing="5.0">
+                            <Label text="02  /  PERFORMANCE" styleClass="section-kicker"/>
+                            <Label text="Execution time comparison" styleClass="section-title"/>
+                            <Label text="Bars are scaled against the slower result in this run." styleClass="muted-text"/>
+                        </VBox>
+
+                        <VBox spacing="9.0">
+                            <HBox alignment="CENTER_LEFT">
+                                <Label text="Sequential Merge Sort" styleClass="bar-title"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label fx:id="sequentialBarValueLabel" text="—" styleClass="bar-value"/>
+                            </HBox>
+                            <ProgressBar fx:id="sequentialBar" progress="0.0" maxWidth="Infinity"
+                                         styleClass="comparison-bar sequential-bar"/>
+                        </VBox>
+
+                        <VBox spacing="9.0">
+                            <HBox alignment="CENTER_LEFT">
+                                <Label text="Parallel Merge Sort" styleClass="bar-title"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label fx:id="parallelBarValueLabel" text="—" styleClass="bar-value"/>
+                            </HBox>
+                            <ProgressBar fx:id="parallelBar" progress="0.0" maxWidth="Infinity"
+                                         styleClass="comparison-bar parallel-bar"/>
+                        </VBox>
+                    </VBox>
+
+                    <VBox spacing="14.0" styleClass="panel">
+                        <HBox alignment="CENTER_LEFT" spacing="12.0">
+                            <VBox spacing="5.0">
+                                <Label text="03  /  OUTPUT" styleClass="section-kicker"/>
+                                <Label text="Inspect the result" styleClass="section-title"/>
+                            </VBox>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label fx:id="resultStatusLabel" text="WAITING FOR RUN" styleClass="result-pill"/>
+                        </HBox>
+
+                        <GridPane hgap="14.0">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="50.0" hgrow="ALWAYS"/>
+                                <ColumnConstraints percentWidth="50.0" hgrow="ALWAYS"/>
+                            </columnConstraints>
+
+                            <VBox spacing="8.0" GridPane.columnIndex="0">
+                                <Label text="INPUT SAMPLE" styleClass="field-label"/>
+                                <TextArea fx:id="inputPreviewArea" editable="false" wrapText="true"
+                                          focusTraversable="false" prefRowCount="4"
+                                          promptText="The generated input will appear here."/>
+                            </VBox>
+                            <VBox spacing="8.0" GridPane.columnIndex="1">
+                                <Label text="SORTED OUTPUT SAMPLE" styleClass="field-label"/>
+                                <TextArea fx:id="sortedPreviewArea" editable="false" wrapText="true"
+                                          focusTraversable="false" prefRowCount="4"
+                                          promptText="The sorted output will appear here."/>
+                            </VBox>
+                        </GridPane>
+                    </VBox>
+
+                    <Label text="MERGE SORT LAB  ·  CS-471  ·  FCAI" styleClass="footer-label"/>
+                    <padding>
+                        <Insets top="22.0" right="34.0" bottom="34.0" left="34.0"/>
+                    </padding>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+</BorderPane>
