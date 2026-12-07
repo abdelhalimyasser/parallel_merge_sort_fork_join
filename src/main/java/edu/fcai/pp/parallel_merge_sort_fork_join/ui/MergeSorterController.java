@@ -118,8 +118,7 @@ public class MergeSorterController {
 
                 int[] input = generateInput(arraySize, distribution);
                 SequentialMergeSort sequential = new SequentialMergeSort();
-                SortConfig config = new SortConfig(threadCount > 0 ? threshold : threshold,
-                        threadCount, SortObserver.NO_OP);
+                SortConfig config = new SortConfig(threshold, threadCount, SortObserver.NO_OP);
 
                 updateMessage("Warming up both implementations...");
                 int warmupSize = Math.min(arraySize, WARMUP_SIZE);
