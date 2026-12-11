@@ -2,14 +2,11 @@ package edu.fcai.pp.parallel_merge_sort_fork_join.parallel;
 
 import edu.fcai.pp.parallel_merge_sort_fork_join.contracts.SortConfig;
 import edu.fcai.pp.parallel_merge_sort_fork_join.contracts.SortObserver;
-import edu.fcai.pp.parallel_merge_sort_fork_join.sequential.SequentialMergeSort;
 import edu.fcai.pp.parallel_merge_sort_fork_join.utill.MergeHelper;
 
-import java.util.Arrays;
 import java.util.Comparator;
 import java.util.Objects;
 import java.util.concurrent.RecursiveAction;
-
 
 @SuppressWarnings("serial") // tasks are never serialized
 public class MergeSortTask extends RecursiveAction {
@@ -38,7 +35,7 @@ public class MergeSortTask extends RecursiveAction {
         int length = right - left + 1;
 
         if (length <= config.threshold()) {
-            sequentialSort(arr, left, right, config.observer());
+            sequentialSort(arr, aux, left, right, config.observer());
             return;
         }
 
@@ -59,25 +56,16 @@ public class MergeSortTask extends RecursiveAction {
         observer.onMerge(left, mid, right);
     }
 
-    
-    private static void sequentialSort(int[] arr, int left, int right, SortObserver observer) {
-        int[] part = Arrays.copyOfRange(arr, left, right + 1);
-        new SequentialMergeSort(shifted(observer, left)).sort(part);
-        System.arraycopy(part, 0, arr, left, part.length);
-    }
-
-    private static SortObserver shifted(SortObserver observer, int offset) {
-        return new SortObserver() {
-            @Override
-            public void onSplit(int left, int mid, int right) {
-                observer.onSplit(left + offset, mid + offset, right + offset);
-            }
-
-            @Override
-            public void onMerge(int left, int mid, int right) {
-                observer.onMerge(left + offset, mid + offset, right + offset);
-            }
-        };
+    private static void sequentialSort(int[] arr, int[] aux, int left, int right, SortObserver observer) {
+        if (left >= right) {
+            return;
+        }
+        int mid = left + (right - left) / 2;
+        observer.onSplit(left, mid, right);
+        sequentialSort(arr, aux, left, mid, observer);
+        sequentialSort(arr, aux, mid + 1, right, observer);
+        MergeHelper.merge(arr, aux, left, mid, right);
+        observer.onMerge(left, mid, right);
     }
 
     private static void checkRange(int arrLength, int auxLength, int left, int right) {
@@ -90,7 +78,6 @@ public class MergeSortTask extends RecursiveAction {
         }
     }
 
-    
     @SuppressWarnings("serial")
     public static class ForObjects<T> extends RecursiveAction {
 
@@ -122,7 +109,7 @@ public class MergeSortTask extends RecursiveAction {
             int length = right - left + 1;
 
             if (length <= config.threshold()) {
-                sequentialSort(arr, left, right, comparator, config.observer());
+                sequentialSort(arr, aux, left, right, comparator, config.observer());
                 return;
             }
 
@@ -143,11 +130,17 @@ public class MergeSortTask extends RecursiveAction {
             observer.onMerge(left, mid, right);
         }
 
-        private static <T> void sequentialSort(T[] arr, int left, int right,
+        private static <T> void sequentialSort(T[] arr, T[] aux, int left, int right,
                                                Comparator<? super T> comparator, SortObserver observer) {
-            T[] part = Arrays.copyOfRange(arr, left, right + 1);
-            new SequentialMergeSort(shifted(observer, left)).sort(part, comparator);
-            System.arraycopy(part, 0, arr, left, part.length);
+            if (left >= right) {
+                return;
+            }
+            int mid = left + (right - left) / 2;
+            observer.onSplit(left, mid, right);
+            sequentialSort(arr, aux, left, mid, comparator, observer);
+            sequentialSort(arr, aux, mid + 1, right, comparator, observer);
+            MergeHelper.merge(arr, aux, left, mid, right, comparator);
+            observer.onMerge(left, mid, right);
         }
     }
 }

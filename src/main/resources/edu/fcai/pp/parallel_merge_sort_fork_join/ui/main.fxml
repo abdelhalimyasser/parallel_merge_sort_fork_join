@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+
+<TabPane prefHeight="720.0" prefWidth="1100.0" stylesheets="@style.css" tabClosingPolicy="UNAVAILABLE"
+         xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+    <tabs>
+        <Tab text="Split &amp; Merge Visualizer">
+            <content>
+                <fx:include source="visualizer-tab.fxml" />
+            </content>
+        </Tab>
+        <Tab text="Benchmark &amp; Compare">
+            <content>
+                <fx:include source="benchmark-tab.fxml" />
+            </content>
+        </Tab>
+        <Tab text="Custom Objects (Comparator)">
+            <content>
+                <fx:include source="custom-objects-tab.fxml" />
+            </content>
+        </Tab>
+    </tabs>
+</TabPane>

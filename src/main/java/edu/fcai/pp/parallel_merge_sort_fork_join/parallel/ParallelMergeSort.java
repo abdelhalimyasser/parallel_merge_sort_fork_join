@@ -7,20 +7,6 @@ import java.util.Comparator;
 import java.util.Objects;
 import java.util.concurrent.ForkJoinPool;
 
-/**
- * Parallel merge sort built on the Fork/Join framework.
- *
- * <p>The sort runs inside a private {@link ForkJoinPool} sized by
- * {@link SortConfig#threadCount()}, so the number of threads is under our control
- * (important for benchmarking). Ranges smaller than {@link SortConfig#threshold()}
- * are sorted sequentially to limit task-creation overhead.
- *
- * <p>The sorter owns a thread pool, so call {@link #close()} when you are done
- * (or use try-with-resources). Worker threads are daemon threads, so forgetting
- * to close will not keep the JVM alive, but closing releases them immediately.
- * Calling {@code sort} after {@code close} throws
- * {@link java.util.concurrent.RejectedExecutionException}.
- */
 public class ParallelMergeSort implements Sorter, AutoCloseable {
 
     private final SortConfig config;

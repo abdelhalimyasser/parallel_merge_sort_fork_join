@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="12.0" styleClass="tab-root" stylesheets="@style.css"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="edu.fcai.pp.parallel_merge_sort_fork_join.ui.CustomObjectsController">
+    <padding>
+        <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+    </padding>
+    <children>
+        <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="card">
+            <children>
+                <Button onAction="#onGenerate" text="Generate Sample Students (20)" />
+                <Label text="Sort By:" />
+                <ComboBox fx:id="sortByBox" />
+                <Label text="Algorithm:" />
+                <ComboBox fx:id="algoBox" />
+                <Button onAction="#onSort" styleClass="button-primary" text="Sort Students" />
+            </children>
+        </HBox>
+        <TableView fx:id="table" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="idCol" text="ID" />
+                <TableColumn fx:id="nameCol" text="Name" />
+                <TableColumn fx:id="gpaCol" text="GPA" />
+                <TableColumn fx:id="deptCol" text="Department" />
+            </columns>
+        </TableView>
+        <VBox styleClass="card">
+            <children>
+                <Label fx:id="statusLabel" styleClass="status-label" text="Click Sort Students to test generic Comparator sorting." />
+            </children>
+        </VBox>
+    </children>
+</VBox>

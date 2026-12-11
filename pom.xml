@@ -72,7 +72,7 @@
                         <id>default-cli</id>
                         <configuration>
                             <mainClass>
-                                edu.fcai.parallel.parallel_merge_sort_fork_join/edu.fcai.pp.parallel_merge_sort_fork_join.ui.MergeSorterApplication
+                                edu.fcai.parallel.parallel_merge_sort_fork_join/edu.fcai.pp.parallel_merge_sort_fork_join.ui.SortApp
                             </mainClass>
                             <launcher>app</launcher>
                             <jlinkZipName>app</jlinkZipName>
