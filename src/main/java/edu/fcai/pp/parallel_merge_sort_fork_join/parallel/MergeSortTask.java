@@ -10,20 +10,7 @@ import java.util.Comparator;
 import java.util.Objects;
 import java.util.concurrent.RecursiveAction;
 
-/**
- * Fork/Join task that sorts the inclusive range {@code [left, right]} of an {@code int[]}.
- *
- * <p>If the range length is {@code <= config.threshold()} the range is sorted sequentially
- * (so we don't pay task-creation overhead for tiny ranges). Otherwise the range is split in
- * the middle, the two halves are sorted in parallel, and then merged with {@link MergeHelper}.
- *
- * <p>All tasks share one {@code arr} and one {@code aux} array. This is safe because
- * sibling tasks always work on disjoint index ranges, and a parent only merges after
- * both children have been joined.
- *
- * <p><b>Note:</b> the {@link SortObserver} may be called concurrently from several
- * worker threads, so observers must be thread-safe.
- */
+
 @SuppressWarnings("serial") // tasks are never serialized
 public class MergeSortTask extends RecursiveAction {
 
@@ -72,11 +59,7 @@ public class MergeSortTask extends RecursiveAction {
         observer.onMerge(left, mid, right);
     }
 
-    /**
-     * Sorts {@code [left, right]} using the team's {@link SequentialMergeSort}.
-     * The range is copied out, sorted, and copied back. Observer indices are shifted
-     * by {@code left} so they still refer to positions in the original array.
-     */
+    
     private static void sequentialSort(int[] arr, int left, int right, SortObserver observer) {
         int[] part = Arrays.copyOfRange(arr, left, right + 1);
         new SequentialMergeSort(shifted(observer, left)).sort(part);
@@ -107,10 +90,7 @@ public class MergeSortTask extends RecursiveAction {
         }
     }
 
-    /**
-     * Same task but for object arrays sorted with a {@link Comparator}.
-     * The merge is stable, so equal elements keep their original order.
-     */
+    
     @SuppressWarnings("serial")
     public static class ForObjects<T> extends RecursiveAction {
 
